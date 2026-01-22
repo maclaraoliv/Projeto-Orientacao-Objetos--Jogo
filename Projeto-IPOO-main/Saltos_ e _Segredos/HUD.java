@@ -1,0 +1,81 @@
+import greenfoot.*;
+
+/**
+ * A classe HUD é um Ator responsável por exibir 
+ * informações vitais do jogo na tela, como a vida do jogador, 
+ * a contagem de moedas e o tempo decorrido.
+ * Ele atualiza essas informações a cada ciclo do jogo (frame).
+ * @version 2.0
+ */
+
+public class HUD extends Actor {
+    // Referência ao jogador para obter os dados (vida, moedas, tempo).
+    private Jogador jogador;
+    
+    // Armazena a imagem do ícone de coração para ser desenhada.
+    private GreenfootImage coracao = new GreenfootImage("coracao.png");
+    
+    // Armazena a imagem do ícone de moeda para ser desenhada.
+    private GreenfootImage moeda = new GreenfootImage("moeda.png");
+    
+    /**
+     * Construtor da classe HUD.
+     * @param jogador A instância do Jogador que está no mundo. 
+     * É necessária para que o HUD possa consultar 
+     * os status (vida, moedas, etc.) do jogador.
+     */
+    
+    public HUD(Jogador jogador) {
+        this.jogador = jogador;
+
+        moeda.scale(20, 20);
+        
+        // Chama o método de atualização uma vez no construtor 
+        // para exibir o HUD inicial assim que ele é criado.
+        atualizarHUD();
+    }
+    
+    /**
+     * Método principal de atuação (loop) do HUD.
+     * A cada ciclo do jogo, ele chama {@link #atualizarHUD()} para 
+     * redesenhar as informações, garantindo que a tela esteja sempre 
+     * atualizada.
+     */
+    
+    public void act() {
+        atualizarHUD();
+    }
+
+    /**
+     * Método central que desenha todas as informações do HUD.
+     */
+    
+    private void atualizarHUD() {
+        // Cria uma nova imagem de fundo para o HUD (300x80 pixels)
+        GreenfootImage img = new GreenfootImage(300, 80);
+        // Define a cor e a fonte para o texto
+        img.setColor(Color.WHITE);
+        img.setFont(new Font("Arial", true, false, 18));
+
+        // --- Desenha os Coraões (Vida) ---
+        for (int i = 0; i < jogador.obterVida(); i++) {
+            img.drawImage(coracao, 10 + i * 25, 5);
+        }
+
+        // --- Desenha as Moedas ---
+        img.drawImage(moeda, 20, 35);
+        img.drawString("x " + jogador.obterMoedas(), 50, 53);        
+        
+        // --- Desenha o Tempo ---
+        img.drawString("Tempo: " + jogador.obterTempo() + "s", 90 , 53);
+        
+        //-- Desenha a Pontuação Total do Jogo --
+        // O HUD consulta a pontuação acumulada do Singleton Pontuacao.
+        //int pontuacaoTotal = Pontuacao.obterInstancia().obterPontuacaoTotalAcumulada(); 
+        int pontuacaoTotal = jogador.calcularPontuacaoBase();
+        
+        img.drawString("Pontos: " + pontuacaoTotal, 90,73);
+        
+        setImage(img);
+    }
+}

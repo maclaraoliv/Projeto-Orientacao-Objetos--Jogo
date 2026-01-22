@@ -1,0 +1,5 @@
+*.class
+*.ctxt
+*.lock
+bluej.pkg
+project.greenfoot

@@ -1,0 +1,21 @@
+# Arquivos compilados
+*.class
+
+# Arquivos temporários
+*.ctxt
+*.log
+*.tmp
+*.bak
+
+# Pastas de build ou cache
+/build/
+/bin/
+/out/
+
+# Arquivos ocultos de IDEs
+/.idea/
+/*.iml
+
+# doc
+doc
+
